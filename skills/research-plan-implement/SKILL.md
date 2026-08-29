@@ -123,4 +123,4 @@ Once implementation is running, the human's role shifts from architect to superv
 
 ---
 
-*Based on [How I Use Claude Code](https://boristane.com/blog/how-i-use-claude-code/) by Boris Tane.*
+*Based on [Boris Tane's Research → Plan → Implement workflow](https://boristane.com/blog/how-i-use-claude-code/).*

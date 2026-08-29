@@ -72,15 +72,11 @@ gh pr list --head "$(git rev-parse --abbrev-ref HEAD)" 2>/dev/null
 gh run list --branch "$(git rev-parse --abbrev-ref HEAD)" --limit 3 2>/dev/null
 ```
 
-For the session ID (the `claude --resume <id>` fallback), take the newest transcript
-in the project's history directory:
-
-```bash
-ls -t ~/.claude/projects/"$(pwd | sed 's|/|-|g')"/*.jsonl 2>/dev/null | head -1
-```
-
-This is the most-recent-transcript heuristic, not a self-identification — say so in
-the doc rather than presenting the ID as certain.
+For a session ID fallback, read
+[references/harness-session-paths.md](references/harness-session-paths.md) and use
+only the entry for the active harness. This is a most-recent-transcript heuristic,
+not self-identification; say so in the handoff. If the harness is unknown or no
+transcript is found, omit the field rather than inventing one.
 
 Also capture, from the session rather than from git: running services and their
 ports, env vars the work requires, migrations applied, external state changed
@@ -156,8 +152,9 @@ these forces a re-derivation of how to even check the work.
 2. **Honest state or the document is worthless.** If tests fail, say so and paste the
    failure. If a step was skipped, say it was skipped. Never round "probably fine" up
    to "done". Hedged completeness beats confident fiction.
-3. **Respect the repo's invariants.** Read `CLAUDE.md`, `ARCHITECTURE.md`, and
-   `LIBRARIAN.md` if present, and don't write anything the project forbids — for
+3. **Respect the repo's invariants.** Read `AGENTS.md` and `CLAUDE.md` when
+   present, plus `ARCHITECTURE.md` and `LIBRARIAN.md`. If both instruction files
+   resolve to the same file, read it once. Don't write anything the project forbids — for
    Verity that includes never calling the system "trustless" and using
    `licensed_composeHash == attested_composeHash` in new text.
 4. **Cite, don't restate.** If the spec or an ADR already says it, link it. A handoff

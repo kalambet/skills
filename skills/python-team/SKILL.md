@@ -1,6 +1,7 @@
 ---
 name: python-team
-description: Python Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in Python with the team, e.g. "get the python team on this", "python team: implement X", or any substantial Python change that deserves a design-consensus-review cycle. Not for trivial one-line Python fixes — delegate those to python-developer directly.
+description: >-
+  Python Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in Python with the team, e.g. "get the python team on this", "python team: implement X", or any substantial Python change that deserves a design-consensus-review cycle. Not for trivial one-line Python fixes — delegate those to python-developer directly.
 ---
 
 # Python Team

@@ -1,6 +1,7 @@
 ---
 name: solidity-team
-description: Solidity Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context at HARD FAIL tier. Use when the user asks to build, implement, or fix something non-trivial in Solidity/EVM with the team, e.g. "get the solidity team on this", "solidity team: implement X", or any contract change that deserves a design-consensus-review cycle. Not for trivial Solidity fixes — delegate those to solidity-developer directly.
+description: >-
+  Solidity Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context at HARD FAIL tier. Use when the user asks to build, implement, or fix something non-trivial in Solidity/EVM with the team, e.g. "get the solidity team on this", "solidity team: implement X", or any contract change that deserves a design-consensus-review cycle. Not for trivial Solidity fixes — delegate those to solidity-developer directly.
 ---
 
 # Solidity Team

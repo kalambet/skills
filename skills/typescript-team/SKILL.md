@@ -1,6 +1,7 @@
 ---
 name: typescript-team
-description: TypeScript Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in TypeScript with the team, e.g. "get the typescript team on this", "ts team: implement X", or any substantial TS change that deserves a design-consensus-review cycle. Not for trivial one-line TS fixes — delegate those to typescript-developer directly.
+description: >-
+  TypeScript Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in TypeScript with the team, e.g. "get the typescript team on this", "ts team: implement X", or any substantial TS change that deserves a design-consensus-review cycle. Not for trivial one-line TS fixes — delegate those to typescript-developer directly.
 ---
 
 # TypeScript Team

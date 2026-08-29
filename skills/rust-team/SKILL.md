@@ -1,6 +1,7 @@
 ---
 name: rust-team
-description: Rust Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in Rust with the team, e.g. "get the rust team on this", "rust team: implement X", or any substantial Rust change that deserves a design-consensus-review cycle. Not for trivial one-line Rust fixes — delegate those to rust-developer directly.
+description: >-
+  Rust Team — architect designs the issue's implementation, developer judges the design from the code standpoint and implements after consensus, reviewer judges the result as a pair of fresh eyes with no design context. Use when the user asks to build, implement, or fix something non-trivial in Rust with the team, e.g. "get the rust team on this", "rust team: implement X", or any substantial Rust change that deserves a design-consensus-review cycle. Not for trivial one-line Rust fixes — delegate those to rust-developer directly.
 ---
 
 # Rust Team
