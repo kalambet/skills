@@ -53,7 +53,7 @@ diff -r "$test_root/first/home" "$test_root/second/home" >/dev/null
 cmp "$test_root/first/agents/generated-adapters.yaml" \
   "$test_root/second/agents/generated-adapters.yaml" >/dev/null
 test "$(readlink "$test_root/first/home/.claude/CLAUDE.md")" = "../../agents/AGENTS.md"
-test "$(readlink "$test_root/first/home/.claude/skills")" = "../../agents/skills"
+test ! -e "$test_root/first/home/.claude/skills"
 test ! -e "$test_root/first/home/.claude/commands/research.md"
 grep "^description: 'Special: # safe'$" \
   "$test_root/first/home/.config/opencode/commands/special.md" >/dev/null

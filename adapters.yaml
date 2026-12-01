@@ -27,8 +27,10 @@ instruction_adapters:
   amp: ~/.config/AGENTS.md
   junie: ~/.junie/AGENTS.md
   opencode: ~/.config/opencode/AGENTS.md
-skill_adapters:
-  claude: ~/.claude/skills
+# Claude Code loads these skills from the claude.ai plugin sync
+# (~/.claude/skills/synced, shown as anthropic-skills:*); a local link would
+# load every skill twice.
+skill_adapters: {}
 command_collision_directories:
   claude: ~/.claude/commands
 agent_directories:

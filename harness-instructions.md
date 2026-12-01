@@ -51,7 +51,11 @@ only a live invocation proves delegation and effective permissions.
 - Installed evidence: Claude Code 2.1.250 on 2026-08-28.
 - Instructions: `~/.claude/CLAUDE.md` is a managed symlink to
   `~/.agents/AGENTS.md`.
-- Skills: `~/.claude/skills` is a managed symlink to `~/.agents/skills`.
+- Skills: loaded from the claude.ai plugin sync, not from this repository.
+  Claude writes them to `~/.claude/skills/synced/` and lists them as
+  `anthropic-skills:<name>`. `~/.claude/skills` is a real directory and must not
+  link to `~/.agents/skills`, or every skill loads twice. Generated agents'
+  bare `skills:` names resolve to the synced copies (verified 2026-12-01).
 - Agents: `~/.claude/agents/*.md` are generated from canonical prompts.
 - Workflows: the `research`, `plan`, and `implement` skills provide the command
   surface. Do not generate same-name files in `~/.claude/commands/`.
@@ -214,6 +218,8 @@ Official documentation:
 3. Avoid names that collide with configured command directories.
 4. Run `generate_adapters.py ... --validate-skills`, setup verification, and the
    behavioral suite; validate discovery in each claimed harness.
+5. Upload the changed skill to claude.ai; Claude Code sees it only after the
+   plugin sync. The claude.ai uploader rejects `<`/`>` in descriptions.
 
 ### Add or update a role
 
