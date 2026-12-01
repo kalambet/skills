@@ -1,0 +1,5 @@
+.DS_Store
+.ruff_cache/
+__pycache__/
+# claude.ai skill sync output; lives in ~/.claude/skills/synced
+synced/
