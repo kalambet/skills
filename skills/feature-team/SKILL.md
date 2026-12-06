@@ -5,7 +5,16 @@ description: Feature Team — assembles a multi-agent team to implement a featur
 
 # Feature Team
 
-Create an agent team for this feature:
+Create an agent team for this feature after the repository's implementation plan
+has been explicitly approved. Each specialist must read its role guidance,
+companion skills, and relevant references and confirm what it read. Prefer native
+roles; otherwise provide the role brief to an independent generic agent.
+
+Stage the roles below within the harness's actual concurrency limit. Complete
+architecture intake, then builder/reviewer pairs, then the final review. Preserve
+participant context for later rounds where available, and give reviewers only
+the material needed for independent review. If isolated delegation is unavailable,
+report the limitation instead of simulating a team in one context.
 
 Teammate "ai-apple-engineer" should use the ai-apple-engineer agent definition. When the task is assigned to them, they should be the one to look at the details, @ARCHITECTURE.md and @docs and explain the solution and pass the task to the apple-builder or ai-builder depending of the task type.
 
@@ -23,4 +32,4 @@ ai-builder can finish the implementation as soon as ai-reviewer approves the cha
 
 Teammate "reviewer" should wait for "apple-builder" and "ai-builder" and "ai-reviewer" and "apple-reviewer" to finish, then review all changed files. Use both the full-reviewer agent definition. Read-only — don't modify any files.
 
-After the review Teammates "apple-builder" and "ai-builder" should fix all the comments and this process needs to be repeated till "reviewer" is satisfied and gives the APPROVED status.
+After the review Teammates "apple-builder" and "ai-builder" should fix all the comments and repeat for at most three review rounds. Finish only when the reviewer gives APPROVED; at the cap, present unresolved findings to the user without claiming approval.

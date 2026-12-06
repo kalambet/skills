@@ -17,9 +17,14 @@ three opinions concatenated together.
 | `distributed` | `distributed-systems-architect` | `distributed-systems-architecture` | Services, data, consistency, messaging, coordination, scale, availability, and failure modes |
 | `llm` | `llm-system-architect` | `llm-system-architecture` | LLM system shape, RAG, agents, context assembly, guardrails, evaluations, and observability |
 
-Each architect must invoke its companion skill and read the references relevant to
+Each architect must resolve and read its companion skill and the references relevant to
 its assignment. Agent names end in `-architect`; companion skill names end in
 `-architecture`.
+
+Use native roles when available, otherwise provide the role brief to independent
+generic agents. Check actual delegation/context capabilities and stage work within
+capacity. If isolated agents are unavailable, disclose that limitation rather than
+claiming independent debate. Confirm which skill resources each architect read.
 
 ## Facilitate; do not arbitrate
 

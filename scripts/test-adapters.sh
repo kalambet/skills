@@ -10,7 +10,12 @@ make_fixture() {
   root="$test_root/$name"
   mkdir -p "$root/agents"
   cp "$source_root/adapters.yaml" "$root/agents/"
-  cp -R "$source_root/prompts" "$source_root/commands" "$source_root/skills" "$root/agents/"
+  cp -R "$source_root/prompts" "$source_root/commands" "$root/agents/"
+  mkdir -p "$root/agents/skills"
+  for skill in "$source_root"/skills/*; do
+    if [ -f "$skill/SKILL.md" ]; then cp -R "$skill" "$root/agents/skills/"; fi
+  done
+  printf '%s\n' 'Body fidelity: Arc<Mutex<T>>; <id>; &; $ARGUMENTS.' >> "$root/agents/prompts/oracle.md"
   printf '%s\n' '# Test instructions' > "$root/agents/AGENTS.md"
   printf '%s\n' '---' 'description: "Special: # safe"' '---' '' 'Special command.' \
     > "$root/agents/commands/special.md"
@@ -62,7 +67,7 @@ if rg -F '<!-- Generated from ~/.agents; edit the canonical source instead. -->'
   echo 'legacy marker remains in generated output' >&2
   exit 1
 fi
-grep '^Use the `research` skill' "$test_root/first/home/.codex/prompts/research.md" >/dev/null
+test ! -e "$test_root/first/home/.codex/prompts/research.md"
 
 mkdir -p "$test_root/first/home/.claude/commands"
 printf '%s\n' collision > "$test_root/first/home/.claude/commands/oracle.md"
@@ -105,12 +110,9 @@ grep -A3 '^permissions:$' "$test_root/first/home/.config/opencode/agents/oracle.
 grep -A6 '^tools:$' "$test_root/first/home/.junie/agents/python-reviewer.md" | \
   grep '^\- shell$' >/dev/null
 
-grep -F 'Arc<Mutex<T>> or channel' \
-  "$test_root/first/agents/skills/rust-architect/SKILL.md" >/dev/null
-grep -F 'Arc<Mutex>' \
-  "$test_root/first/agents/skills/rust-developer/SKILL.md" >/dev/null
-grep -F 'Override: HARD FAIL <id> for reason <reason>' \
-  "$test_root/first/agents/skills/solidity-reviewer/SKILL.md" >/dev/null
+# Deliberate metacharacters in a fixture prove prompt body fidelity, independent
+# of editorial wording in real skill descriptions.
+grep -F 'Body fidelity: Arc<Mutex<T>>; <id>; &; $ARGUMENTS.' "$oracle" >/dev/null
 
 make_fixture invalid-web
 sed 's/^web: true$/web: invalid/' \
@@ -194,5 +196,33 @@ if rg -F '/librarian.md:' "$manifest" >/dev/null; then
   exit 1
 fi
 run_generator first --check >/dev/null
+
+make_fixture scoped
+# Generate an old-layout manifest before retiring only its three owned wrappers.
+sed '/command_directories:/a\
+  codex: ~/.codex/prompts
+' "$test_root/scoped/agents/adapters.yaml" > "$test_root/scoped/agents/legacy.yaml"
+run_config scoped "$test_root/scoped/agents/legacy.yaml" --apply >/dev/null
+printf '%s\n' 'unrelated user edit' >> "$test_root/scoped/home/.claude/agents/oracle.md"
+cp "$test_root/scoped/home/.claude/agents/oracle.md" "$test_root/scoped/oracle-before.md"
+AGENTS_ROOT="$test_root/scoped/agents" ADAPTER_HOME="$test_root/scoped/home" \
+  uv run --script "$source_root/scripts/generate_adapters.py" \
+  "$test_root/scoped/agents/adapters.yaml" --apply --target codex >/dev/null
+for command in research plan implement; do
+  test ! -e "$test_root/scoped/home/.codex/prompts/$command.md"
+done
+# An unselected Codex command is also preserved, despite no remaining renderer.
+test -f "$test_root/scoped/home/.codex/prompts/special.md"
+grep 'home/.codex/prompts/special.md:' "$test_root/scoped/agents/generated-adapters.yaml" >/dev/null
+cmp "$test_root/scoped/oracle-before.md" "$test_root/scoped/home/.claude/agents/oracle.md" >/dev/null
+AGENTS_ROOT="$test_root/scoped/agents" ADAPTER_HOME="$test_root/scoped/home" \
+  uv run --script "$source_root/scripts/generate_adapters.py" \
+  "$test_root/scoped/agents/adapters.yaml" --check --target codex >/dev/null
+mkdir -p "$test_root/scoped/agents/skills/synced/account/duplicate"
+cp "$test_root/scoped/agents/skills/oracle/SKILL.md" "$test_root/scoped/agents/skills/synced/account/duplicate/SKILL.md"
+if run_validator scoped >/dev/null 2>&1; then
+  echo 'nested synced skill tree was accepted' >&2
+  exit 1
+fi
 
 echo 'adapter behavioral tests passed'

@@ -18,22 +18,17 @@ finding, not a formality.
 | `developer` | `typescript-developer` | Critiques the design from the code standpoint, then implements the consensus |
 | `reviewer` | `typescript-reviewer` | Reviews the diff cold — fresh eyes, no design context |
 
-**Dispatch every agent with an explicit instruction to load its skill and confirm it
-did** — a first `Skill` call for `typescript-architect` / `typescript-developer` / `typescript-reviewer`, and one
-line back saying so. Do **not** rely on the agent definition's `skills:` declaration, and do not
-accept "my instructions say it is loaded" as confirmation. It costs one tool call per agent and
-converts an assumption into an observation.
+Before work begins, each specialist must resolve and read its named skill and
+relevant references, then confirm what it read. Use the active harness's skill
+loader or file reader; a role declaration is not evidence that content was read.
 
-Measured 2026-08-22: an architect and a developer both ran most of a cycle having made **zero**
-`Skill` calls, each working from a persona prompt that asserted the skill was already loaded.
-Loading it changed **no convention** — both already complied — but the architect was missing the
-ADR template's four required dimensions, and the developer had run **two of the skill's six
-verification commands**. Running the other four surfaced a CI failure waiting on a file nobody
-had considered.
-
-So the cost of the gap is not wrong conventions; it is **missing evidence**. These skills carry
-the checklist of what counts as having *checked*, which is precisely what a confident agent
-skips.
+Use native roles when available, otherwise supply the corresponding role brief
+to an independent generic agent. Preserve participant context between rounds and
+start the reviewer with only the changed files/diff and review instructions.
+Stage work within the actual concurrency limit. If isolated delegation is not
+available, report the limitation; sequential personas are not independent review.
+Repository requirements for an approved implementation plan still apply before
+Phase 3, even when the team agrees on its design.
 
 ## Your role: facilitator, not arbiter
 
@@ -52,8 +47,8 @@ rather than stalling; flag the ones that would fork the design if wrong.
 
 ## Phase 0.5 — Measure first, when the design turns on facts nobody has run
 
-**The `architect` has no shell.** It can read, grep and reason; it cannot compile, run a
-test, or observe a tool's actual output. So when the shape of the design depends on a fact
+**Check the architect's actual capabilities.** If it cannot execute a measurement,
+dispatch a capable developer for that measurement. When the shape of the design depends on a fact
 nobody has measured — what a linter really reports, what a limit really is, why a flake
 really fires, what a dependency's source really does — dispatch `developer` **first**, with
 a measurement-only task and an explicit instruction not to implement.
@@ -94,7 +89,7 @@ design decision —
   forces `as` casts on callers, a cancellation path with nowhere to thread the
   `AbortSignal`, an ESM/CJS conflict with a dependency), not a taste complaint.
 
-Relay the critique to the **same** `architect` (SendMessage — its context must
+Relay the critique to the **same** `architect` (using the harness's messaging capability; its context must
 survive). The architect answers each `AMEND`/`OBJECT` with evidence or concession.
 **Two rounds maximum.** Consensus = no open `OBJECT`. Record the agreed changes in
 `team/design.md` with a short decision log. Anything still contested after round 2

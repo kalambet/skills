@@ -15,12 +15,12 @@ every file in the directory.
 
 The distinction from the siblings:
 
-- [`../plans/`](../plans/) holds a plan for work *to be done*, archived when finished. A
+- `../plans/` holds a plan for work *to be done*, archived when finished. A
   handoff records where execution *actually stopped*, which is rarely where the plan said
   it would. A plan is the intent; a handoff is the position.
-- [`../changes/`](../changes/) records what happened to a *machine*. A handoff records
+- `../changes/` records what happened to a *machine*. A handoff records
   what happened to a *task* — and points at any `changes/` entry the session produced.
-- [`../experiments/`](../experiments/) records what was run and what came out. A handoff
+- `../experiments/` records what was run and what came out. A handoff
   cites experiments; it does not restate them.
 
 ## Naming
