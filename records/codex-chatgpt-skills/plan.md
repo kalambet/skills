@@ -1,7 +1,7 @@
 # Personal skills migration to Codex and ChatGPT
 
 Date: 2026-12-06.
-Status: **approved by the user; implementation verified, PR submission in progress**. Approval includes private uploads, local cleanup, automatic-import shutdown, and plugin mode for Codex desktop/CLI.
+Status: **implemented and verified within the evidence boundaries below; submitted in [PR #2](https://github.com/kalambet/skills/pull/2)**. Approval includes private uploads, local cleanup, automatic-import shutdown, and plugin mode for Codex desktop/CLI.
 Research: [research.md](research.md), accepted by the user.
 Inventory: [inventory.md](inventory.md).
 
@@ -307,9 +307,9 @@ finished at 0.1.2 after a reviewed target fix and preserved account presentation
 - [x] Run packaging and adapter fixture tests, applicable Python formatting/type checks, and `git diff --check`; add focused typing configuration if new scripts need it.
 - [x] Run the appropriate read-only setup checks; separate known unrelated Claude/Junie/OpenCode drift from this migration's acceptance results. Do not apply a global bootstrap to fix unrelated state.
 - [x] Review the final diff and staged files for unintended source/private-data changes; preserve the original AGENTS.md diff outside the commit.
-- [ ] Write `records/codex-chatgpt-skills/pr-description.md`, commit only migration files, verify the remote default branch, push the non-default branch, and open a PR.
+- [x] Write `records/codex-chatgpt-skills/pr-description.md`, commit only migration files, verify the remote default branch, push the non-default branch, and open a PR.
 - [x] Re-run the migration in check/dry-run form: no extra cloud plugin, backup, exclusions, or removal actions should be proposed.
-- [ ] Report both private plugin links, the PR, selected local source, preserved vendor state, and any unverified surface.
+- [x] Report both private plugin links, the PR, selected local source, preserved vendor state, and any unverified surface.
 
 **Gate:** local results and cloud results are evidenced independently; the task is not “fully verified” while required cross-instance checks remain pending.
 

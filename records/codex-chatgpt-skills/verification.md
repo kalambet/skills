@@ -1,6 +1,6 @@
 # Migration verification
 
-Date: 2026-12-06. Codex CLI/app-server 0.155.1. Implementation and local cutover complete; PR submission recorded separately.
+Date: 2026-12-06. Codex CLI/app-server 0.155.1. Implementation and local cutover complete; submitted in [PR #2](https://github.com/kalambet/skills/pull/2).
 
 ## Baseline and preservation
 
@@ -122,3 +122,11 @@ unique canonical-path exclusions, 61 successful recorded removals, no active
 synced snapshot, and no need for another backup or mutation. Final engineering
 0.1.2 native paths and the refreshed standalone override both passed. The original
 AGENTS.md hash still matches.
+
+## Delivery
+
+Submitted through the non-default branch in PR #2. The implementation commit is
+SSH-signed; the initial 1Password timeout was resolved by the user unlocking and
+authorizing a retry. The user's AGENTS.md changes remain unstaged. Final installed
+plugin inventory confirms all 43 original non-personal plugin identities remain,
+including the 20 imported vendor packages, alongside the two private replacements.
