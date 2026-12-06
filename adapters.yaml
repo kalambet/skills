@@ -38,6 +38,5 @@ agent_directories:
   junie: ~/.junie/agents
   opencode: ~/.config/opencode/agents
 command_directories:
-  codex: ~/.codex/prompts
   junie: ~/.junie/commands
   opencode: ~/.config/opencode/commands

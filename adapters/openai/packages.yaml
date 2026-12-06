@@ -1,0 +1,93 @@
+version: 1
+packages:
+  kalambet-engineering:
+    version: 0.1.2
+    display_name: Kalambet Engineering
+    description: Personal engineering workflows and specialist guidance.
+    short_description: Personal engineering skills
+    skills:
+      - ai-dev
+      - ansible-implementation
+      - ansible-review
+      - ansible-spec
+      - apple-dev
+      - apple-reviewer
+      - distributed-systems-architecture
+      - feature-team
+      - implement
+      - librarian
+      - llm-system-architecture
+      - ml-reviewer
+      - oracle
+      - pickup
+      - plan
+      - pr-review
+      - python-architect
+      - python-developer
+      - python-reviewer
+      - python-team
+      - research
+      - research-plan-implement
+      - rust-architect
+      - rust-developer
+      - rust-reviewer
+      - rust-team
+      - solidity-architect
+      - solidity-developer
+      - solidity-reviewer
+      - solidity-team
+      - system-design-team
+      - typescript-architect
+      - typescript-developer
+      - typescript-reviewer
+      - typescript-team
+      - warp
+      - web3-architecture
+  kalambet-learning:
+    version: 0.1.0
+    display_name: Kalambet Learning
+    description: Personal lesson assessment with a private learner profile.
+    short_description: Personal lesson grading
+    skills:
+      - grade-lesson
+role_resources:
+  ai-dev: ["ai-architect", "ai-apple-engineer"]
+  apple-dev: ["apple-engineer", "ai-apple-engineer"]
+  apple-reviewer: ["apple-reviewer"]
+  distributed-systems-architecture: ["distributed-systems-architect"]
+  feature-team: ["ai-apple-engineer", "apple-engineer", "apple-reviewer", "ml-reviewer", "full-reviewer"]
+  librarian: ["librarian"]
+  llm-system-architecture: ["llm-system-architect"]
+  ml-reviewer: ["ml-reviewer"]
+  oracle: ["oracle"]
+  pr-review: ["full-reviewer"]
+  python-architect: ["python-architect"]
+  python-developer: ["python-developer"]
+  python-reviewer: ["python-reviewer"]
+  python-team: ["python-architect", "python-developer", "python-reviewer"]
+  rust-architect: ["rust-architect"]
+  rust-developer: ["rust-developer"]
+  rust-reviewer: ["rust-reviewer"]
+  rust-team: ["rust-architect", "rust-developer", "rust-reviewer"]
+  solidity-architect: ["solidity-architect"]
+  solidity-developer: ["solidity-developer"]
+  solidity-reviewer: ["solidity-reviewer"]
+  solidity-team: ["solidity-architect", "solidity-developer", "solidity-reviewer"]
+  system-design-team: ["web3-architect", "distributed-systems-architect", "llm-system-architect"]
+  typescript-architect: ["typescript-architect"]
+  typescript-developer: ["typescript-developer"]
+  typescript-reviewer: ["typescript-reviewer"]
+  typescript-team: ["typescript-architect", "typescript-developer", "typescript-reviewer"]
+  web3-architecture: ["web3-architect"]
+skill_dependencies:
+  ansible-implementation: ["ansible-spec", "ansible-review", "research-plan-implement"]
+  ansible-spec: ["ansible-implementation"]
+  feature-team: ["ai-dev", "apple-dev", "apple-reviewer", "ml-reviewer", "pr-review"]
+  implement: ["research-plan-implement"]
+  plan: ["research-plan-implement"]
+  python-team: ["python-architect", "python-developer", "python-reviewer", "pr-review"]
+  research: ["research-plan-implement"]
+  rust-team: ["rust-architect", "rust-developer", "rust-reviewer", "pr-review"]
+  solidity-team: ["solidity-architect", "solidity-developer", "solidity-reviewer", "pr-review"]
+  system-design-team: ["web3-architecture", "distributed-systems-architecture", "llm-system-architecture"]
+  typescript-team: ["typescript-architect", "typescript-developer", "typescript-reviewer", "pr-review"]

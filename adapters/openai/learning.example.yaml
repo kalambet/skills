@@ -1,0 +1,5 @@
+# Copy to private learning settings outside the repository; supply actual values there.
+lesson_directory: LLM Internals
+source_kind: local-or-connected
+local_vault: ""
+schedule_verified: false

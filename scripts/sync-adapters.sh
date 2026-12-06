@@ -7,6 +7,8 @@ case "$mode" in
   *) echo "usage: $0 [--check|--apply]" >&2; exit 2 ;;
 esac
 
+if [ "$#" -gt 0 ]; then shift; fi
+
 agents_root=${AGENTS_ROOT:-"$HOME/.agents"}
 exec uv run --script "$agents_root/scripts/generate_adapters.py" \
-  "$agents_root/adapters.yaml" "$mode"
+  "$agents_root/adapters.yaml" "$mode" "$@"

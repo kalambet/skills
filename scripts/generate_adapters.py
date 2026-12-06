@@ -150,9 +150,7 @@ def model(config: dict[str, object], harness: str, model_class: str) -> str:
     )
 
 
-def claude_tools(
-    model_class: str, *, read_only: bool, shell: bool | None, web: bool
-) -> str:
+def claude_tools(model_class: str, *, read_only: bool, shell: bool | None, web: bool) -> str:
     tools = {
         "architect": [
             "Read",
@@ -181,26 +179,16 @@ def claude_tools(
 
 
 def render_agents(config: dict[str, object], paths: RuntimePaths) -> list[FileTarget]:
-    prompts_dir = expand(
-        nested(config, "canonical", "prompts"), "canonical.prompts", paths
-    )
+    prompts_dir = expand(nested(config, "canonical", "prompts"), "canonical.prompts", paths)
     targets: list[FileTarget] = []
     for source in sorted(prompts_dir.glob("*.md")):
         metadata, body = load_markdown(source)
         name = require_string(metadata.get("name"), f"{source}: name")
-        description = require_string(
-            metadata.get("description"), f"{source}: description"
-        )
-        model_class = require_string(
-            metadata.get("model_class"), f"{source}: model_class"
-        )
+        description = require_string(metadata.get("description"), f"{source}: description")
+        model_class = require_string(metadata.get("model_class"), f"{source}: model_class")
         read_only = require_bool(metadata.get("read_only"), f"{source}: read_only")
         shell_value = metadata.get("shell")
-        shell = (
-            None
-            if shell_value is None
-            else require_bool(shell_value, f"{source}: shell")
-        )
+        shell = None if shell_value is None else require_bool(shell_value, f"{source}: shell")
         shell_enabled = shell is not False
         web = require_bool(metadata.get("web", False), f"{source}: web")
         skills = require_strings(metadata.get("skills", []), f"{source}: skills")
@@ -208,9 +196,7 @@ def render_agents(config: dict[str, object], paths: RuntimePaths) -> list[FileTa
         claude: dict[str, object] = {
             "name": name,
             "description": description,
-            "tools": claude_tools(
-                model_class, read_only=read_only, shell=shell, web=web
-            ),
+            "tools": claude_tools(model_class, read_only=read_only, shell=shell, web=web),
             "model": model(config, "claude", model_class),
         }
         if skills:
@@ -275,25 +261,19 @@ def render_agents(config: dict[str, object], paths: RuntimePaths) -> list[FileTa
 
 
 def render_commands(config: dict[str, object], paths: RuntimePaths) -> list[FileTarget]:
-    commands_dir = expand(
-        nested(config, "canonical", "commands"), "canonical.commands", paths
-    )
+    commands_dir = expand(nested(config, "canonical", "commands"), "canonical.commands", paths)
     targets: list[FileTarget] = []
     for source in sorted(commands_dir.glob("*.md")):
         metadata, body = load_markdown(source)
         name = source.stem
-        description = require_string(
-            metadata.get("description"), f"{source}: description"
-        )
+        description = require_string(metadata.get("description"), f"{source}: description")
         metadata_yaml = frontmatter({"description": description})
         contents = {
             "codex": f"{body}\n",
             "junie": f"---\n{frontmatter({'description': description, 'allowPromptArgument': True})}---\n{body.replace('$ARGUMENTS', '$prompt')}\n",
             "opencode": f"---\n{metadata_yaml}---\n{body}\n",
         }
-        directories = require_mapping(
-            config.get("command_directories"), "command_directories"
-        )
+        directories = require_mapping(config.get("command_directories"), "command_directories")
         for harness, directory in sorted(directories.items()):
             content = contents.get(harness)
             if content is None:
@@ -312,24 +292,16 @@ def render_commands(config: dict[str, object], paths: RuntimePaths) -> list[File
     return targets
 
 
-def render_instruction_links(
-    config: dict[str, object], paths: RuntimePaths
-) -> list[LinkTarget]:
-    source = expand(
-        nested(config, "canonical", "instructions"), "canonical.instructions", paths
-    )
-    adapters = require_mapping(
-        config.get("instruction_adapters"), "instruction_adapters"
-    )
+def render_instruction_links(config: dict[str, object], paths: RuntimePaths) -> list[LinkTarget]:
+    source = expand(nested(config, "canonical", "instructions"), "canonical.instructions", paths)
+    adapters = require_mapping(config.get("instruction_adapters"), "instruction_adapters")
     return [
         LinkTarget(expand(target, f"instruction_adapters.{name}", paths), source)
         for name, target in sorted(adapters.items())
     ]
 
 
-def render_skill_links(
-    config: dict[str, object], paths: RuntimePaths
-) -> list[LinkTarget]:
+def render_skill_links(config: dict[str, object], paths: RuntimePaths) -> list[LinkTarget]:
     source = expand(nested(config, "canonical", "skills"), "canonical.skills", paths)
     adapters = require_mapping(config.get("skill_adapters"), "skill_adapters")
     return [
@@ -376,9 +348,7 @@ def load_manifest(path: Path, paths: RuntimePaths) -> dict[str, str]:
     if not isinstance(version, int) or isinstance(version, bool) or version != 1:
         raise ConfigError(f"unsupported ownership manifest version: {version}")
     if manifest.get("algorithm") != "sha256":
-        raise ConfigError(
-            f"unsupported ownership manifest algorithm: {manifest.get('algorithm')}"
-        )
+        raise ConfigError(f"unsupported ownership manifest algorithm: {manifest.get('algorithm')}")
     files = require_mapping(manifest.get("files"), f"{path}: files")
     result: dict[str, str] = {}
     for key, value in files.items():
@@ -409,15 +379,21 @@ def link_changed(target: LinkTarget) -> bool:
 
 
 def preflight(
-    config: dict[str, object], paths: RuntimePaths, targets: list[Target]
+    config: dict[str, object],
+    paths: RuntimePaths,
+    targets: list[Target],
+    *,
+    selected_keys: set[str] | None = None,
 ) -> PreflightResult:
-    manifest_path = expand(
-        config.get("ownership_manifest"), "ownership_manifest", paths
-    )
+    manifest_path = expand(config.get("ownership_manifest"), "ownership_manifest", paths)
     ownership = load_manifest(manifest_path, paths)
     seen: set[Path] = set()
     changed: list[Target] = []
-    desired_hashes: dict[str, str] = {}
+    desired_hashes = {
+        key: digest
+        for key, digest in ownership.items()
+        if selected_keys is not None and key not in selected_keys
+    }
     for target in targets:
         if target.path in seen:
             raise ConfigError(f"duplicate generated target: {target.path}")
@@ -439,16 +415,12 @@ def preflight(
         try:
             current = target.path.read_bytes()
         except OSError as error:
-            raise ConfigError(
-                f"cannot read generated target {target.path}: {error}"
-            ) from error
+            raise ConfigError(f"cannot read generated target {target.path}: {error}") from error
         current_hash = sha256(current)
         if current_hash == desired:
             continue
         if ownership.get(key) != current_hash:
-            raise ConfigError(
-                f"refusing to overwrite modified or unmanaged file: {target.path}"
-            )
+            raise ConfigError(f"refusing to overwrite modified or unmanaged file: {target.path}")
         changed.append(target)
 
     stale: list[Path] = []
@@ -463,9 +435,7 @@ def preflight(
         try:
             current_hash = sha256(path.read_bytes())
         except OSError as error:
-            raise ConfigError(
-                f"cannot read stale generated target {path}: {error}"
-            ) from error
+            raise ConfigError(f"cannot read stale generated target {path}: {error}") from error
         if current_hash != recorded_hash:
             raise ConfigError(f"refusing to delete modified stale file: {path}")
         stale.append(path)
@@ -476,9 +446,7 @@ def preflight(
     except FileNotFoundError:
         current_manifest = ""
     except OSError as error:
-        raise ConfigError(
-            f"cannot read ownership manifest {manifest_path}: {error}"
-        ) from error
+        raise ConfigError(f"cannot read ownership manifest {manifest_path}: {error}") from error
     return PreflightResult(
         changed=changed,
         stale=stale,
@@ -519,24 +487,25 @@ def apply_result(result: PreflightResult) -> None:
         try:
             path.unlink()
         except OSError as error:
-            raise ConfigError(
-                f"cannot delete stale generated target {path}: {error}"
-            ) from error
+            raise ConfigError(f"cannot delete stale generated target {path}: {error}") from error
     if result.manifest_changed:
         atomic_write(FileTarget(result.manifest_path, result.manifest_content))
 
 
 def validate_skills(config: dict[str, object], paths: RuntimePaths) -> None:
-    skills_dir = expand(
-        nested(config, "canonical", "skills"), "canonical.skills", paths
+    skills_dir = expand(nested(config, "canonical", "skills"), "canonical.skills", paths)
+    nested_skills = sorted(
+        path
+        for path in skills_dir.rglob("SKILL.md")
+        if len(path.relative_to(skills_dir).parts) != 2
     )
+    if nested_skills:
+        raise ConfigError(f"nested skill discovery is not canonical: {nested_skills[0]}")
     names: set[str] = set()
     for path in sorted(skills_dir.glob("*/SKILL.md")):
         metadata, _ = load_markdown(path)
         name = require_string(metadata.get("name"), f"{path}: name")
-        description = require_string(
-            metadata.get("description"), f"{path}: description"
-        )
+        description = require_string(metadata.get("description"), f"{path}: description")
         if name != path.parent.name:
             raise ConfigError(f"name mismatch: {path}")
         if SKILL_NAME.fullmatch(name) is None:
@@ -551,24 +520,17 @@ def validate_skills(config: dict[str, object], paths: RuntimePaths) -> None:
         "command_collision_directories",
     )
     for harness, directory in sorted(collision_directories.items()):
-        commands_dir = expand(
-            directory, f"command_collision_directories.{harness}", paths
-        )
-        collisions = sorted(
-            path.stem for path in commands_dir.glob("*.md") if path.stem in names
-        )
+        commands_dir = expand(directory, f"command_collision_directories.{harness}", paths)
+        collisions = sorted(path.stem for path in commands_dir.glob("*.md") if path.stem in names)
         if collisions:
-            raise ConfigError(
-                f"skill/command collision for {harness}: {', '.join(collisions)}"
-            )
+            raise ConfigError(f"skill/command collision for {harness}: {', '.join(collisions)}")
     print(f"validated {len(names)} skills")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Generate harness adapters from ~/.agents"
-    )
+    parser = argparse.ArgumentParser(description="Generate harness adapters from ~/.agents")
     parser.add_argument("config", type=Path)
+    parser.add_argument("--target", choices=["codex"])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--apply", action="store_true")
@@ -580,15 +542,45 @@ def main() -> int:
     args = parse_args()
     config = load_yaml_mapping(args.config)
     paths = runtime_paths()
-    validate_skills(config, paths)
+    validation_config = dict(config)
+    if args.target == "codex":
+        validation_config["command_collision_directories"] = {}
+    validate_skills(validation_config, paths)
     if args.validate_skills:
         return 0
     targets: list[Target] = []
-    targets.extend(render_instruction_links(config, paths))
-    targets.extend(render_skill_links(config, paths))
-    targets.extend(render_agents(config, paths))
-    targets.extend(render_commands(config, paths))
-    result = preflight(config, paths, targets)
+    selected_keys: set[str] | None = None
+    if args.target == "codex":
+        # Only the three retired wrappers belong to this migration's stale-file scope.
+        selected_keys = {
+            f"home/.codex/prompts/{name}.md" for name in ("research", "plan", "implement")
+        }
+        for section in ("instruction_adapters", "skill_adapters"):
+            entries = require_mapping(config.get(section), section)
+            if "codex" in entries:
+                source_key = "instructions" if section == "instruction_adapters" else "skills"
+                link_path = expand(entries["codex"], f"{section}.codex", paths)
+                portable_key(link_path, paths)
+                targets.append(
+                    LinkTarget(
+                        link_path,
+                        expand(
+                            nested(config, "canonical", source_key),
+                            f"canonical.{source_key}",
+                            paths,
+                        ),
+                    )
+                )
+        # Do not render agents or inspect collisions owned by another harness.
+        codex_commands = require_mapping(config.get("command_directories"), "command_directories")
+        if "codex" in codex_commands:
+            raise ConfigError("remove command_directories.codex before scoped retirement")
+    else:
+        targets.extend(render_instruction_links(config, paths))
+        targets.extend(render_skill_links(config, paths))
+        targets.extend(render_agents(config, paths))
+        targets.extend(render_commands(config, paths))
+    result = preflight(config, paths, targets, selected_keys=selected_keys)
     if not result.changed and not result.stale and not result.manifest_changed:
         print("adapters are current")
         return 0

@@ -24,9 +24,6 @@ files:
   home/.claude/agents/typescript-developer.md: 6daa5d7d2037b0ace6f70704a0bebd1a35167e3607f87028aab59079a8130d2b
   home/.claude/agents/typescript-reviewer.md: bba07eb566a71e9140c24079b681ad1bdb3607a6689f88f86eac7831cae3cfd8
   home/.claude/agents/web3-architect.md: f8a88a0733c75d46007083298354ce79b3e818db55ef67e834b52c0cc18742e1
-  home/.codex/prompts/implement.md: e3e617263cd82cd0f1d8f6ec0585a6593265de01acd14d704be7232bb6fc9a7a
-  home/.codex/prompts/plan.md: 501ca591e4ff5aa471472a4f0f758ccc9f016b37a4b2a072bfc6e87da7812d35
-  home/.codex/prompts/research.md: 09b7c4460cd79693af2990e4cbe98da2e7cac24e8e801b8116eec36c9c202f54
   home/.config/opencode/agents/ai-apple-engineer.md: 83981ba66c45dfe26b4a34f0aff79e94c0f00c2316b9c721f5c8882b8427a28d
   home/.config/opencode/agents/ai-architect.md: 4d3cbd2836347e5b08fe0a217e0589260e9ee826d65d9a5be0c4aae59874b500
   home/.config/opencode/agents/apple-engineer.md: 863d29bcb20e5c303bfd2bb9392faf9c202127b9fec133c6ad3109a14d8bb5e0

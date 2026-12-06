@@ -74,27 +74,42 @@ Official documentation:
 - [Skills](https://code.claude.com/docs/en/skills)
 - [Subagents](https://code.claude.com/docs/en/sub-agents)
 
-### Codex — partial
+### Codex and ChatGPT — curated package distribution
 
-- Installed evidence: Codex CLI 0.149.1 on 2026-08-28.
-- Instructions: `~/.codex/AGENTS.md` is a managed symlink to
-  `~/.agents/AGENTS.md`.
-- Skills: Codex discovers the canonical `~/.agents/skills` collection in the
-  current environment.
-- Workflows: generated prompt adapters live in `~/.codex/prompts`.
-- Agents: this repository does not generate Codex-specific role files; use native
-  subagents when available or invoke the portable role skills/prompts explicitly.
-- Limitation: instruction and skill discovery work, but custom prompt discovery
-  still needs confirmation in a fresh interactive session.
-- Validation: inspect loaded instructions and available skills, invoke a
-  representative skill, then confirm `research`, `plan`, and `implement` appear
-  and run in a newly started interactive session.
+- Shared instructions remain the managed `~/.codex/AGENTS.md` link.
+- Canonical skills remain in this repository. OpenAI-specific execution guidance
+  and membership live in `adapters/openai/`; build outputs live outside discovery.
+- `kalambet-engineering` packages 37 skills and the relevant canonical role
+  resources; `kalambet-learning` packages one grading skill with a private overlay.
+  Private learner data and publication identities stay outside Git.
+- Native Codex agent TOMLs may already exist from prior imports. They are not
+  duplicate skills or owned by this generator. Preserve them; workflows explicitly
+  load current packaged role/skill resources before work.
+- Codex legacy research/plan/implement prompt wrappers are retired through
+  `sync-adapters.sh --apply --target codex`, only when their recorded hashes match.
+  This scoped operation must preserve all unrelated harness ownership entries.
+- In plugin mode, exclude only the exact canonical skill paths observed by Codex.
+  Name-based exclusions can also disable the replacement. IDE support requires
+  deliberate standalone selection; never claim automatic per-client selection.
+- Disable automatic external imports through Settings → Import before cleaning
+  redundant personal imports, or they may be recreated. Keep vendor plugins;
+  future vendor refreshes must use selected supported update/import flows.
+- Back up original files/configuration and prove supported recovery before
+  uninstalling. Use the plugin installer/uninstaller; do not edit managed caches.
+- Creating a private plugin, installing it, resolving its files, and observing it
+  on another instance are different evidence levels. Record each independently.
+- Subsequent updates use the existing plugin ID and expected release guard.
+  Explicitly delete obsolete paths because account updates overlay current files.
 
-Official OpenAI documentation:
+See `records/codex-chatgpt-skills/` for the approved scope and current evidence.
+The prior full-harness drift is not permission to repair unrelated installations.
 
-- [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+Official documentation:
+
 - [Skills](https://learn.chatgpt.com/docs/build-skills)
+- [Package plugins](https://developers.openai.com/plugins/build/plugins)
+- [Import settings](https://learn.chatgpt.com/docs/import)
+- [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ### Amp — verified for instructions and skills
 
@@ -218,8 +233,10 @@ Official documentation:
 3. Avoid names that collide with configured command directories.
 4. Run `generate_adapters.py ... --validate-skills`, setup verification, and the
    behavioral suite; validate discovery in each claimed harness.
-5. Upload the changed skill to claude.ai; Claude Code sees it only after the
-   plugin sync. The claude.ai uploader rejects `<`/`>` in descriptions.
+5. Build and validate the selected target distribution. Publish only to the
+   requested provider/account; source edits do not update cloud copies by
+   themselves. Claude Code sees Claude uploads after its plugin sync; the Claude
+   uploader rejects `<`/`>` in descriptions. Preserve domain syntax in bodies.
 
 ### Add or update a role
 
@@ -317,7 +334,7 @@ has also been observed failing for the property it claims to guard.
 | Harness | Version/date | Status | Evidence boundary |
 |---|---|---|---|
 | Claude Code | 2.1.250, 2026-08-28 | Verified | Instructions, skills, workflow visibility, and generated agents; conservative collision guard retained |
-| Codex | 0.149.1, 2026-08-28 | Partial | Instructions and skills; fresh-session custom prompts still unconfirmed |
+| Codex/ChatGPT | 0.155.1, 2026-12-06 | Verified discovery/resource loading | Private plugins, fresh Codex smoke check, web skill rendering, and exact-path standalone CLI fallback; see records/codex-chatgpt-skills/verification.md for execution limits |
 | Amp | `0.0.1775636421-g1ea6b1`, 2026-08-28 | Verified | Global instructions and canonical Oracle/Librarian/workflow skills |
 | Junie | Not installed, 2026-08-28 | Experimental | Static research only; known agent schema drift |
 | OpenCode | Not installed, 2026-08-28 | Experimental | Static research only; known agent schema drift |
